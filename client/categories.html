@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories | SpendWise</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="brand">
+          <span class="brand-mark">₹</span>
+          <span>SpendWise</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+        <a href="/transactions.html" class="nav-link" data-nav="transactions">Transactions</a>
+        <a href="/budgets.html" class="nav-link" data-nav="budgets">Budgets</a>
+        <a href="/categories.html" class="nav-link" data-nav="categories">Categories</a>
+        <a href="/reports.html" class="nav-link" data-nav="reports">Reports</a>
+        <a href="/profile.html" class="nav-link" data-nav="profile">Profile &amp; Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="btn btn-secondary btn-icon menu-toggle" aria-label="Open menu">☰</button>
+          <h1 class="topbar-title">Categories Manager</h1>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Create Custom Category -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Create Custom Category</h2>
+          </div>
+          <div id="cat-error" class="alert alert-error hidden" role="alert"></div>
+          <form id="create-cat-form" class="form-row" style="align-items:end;">
+            <div>
+              <label class="form-label" for="new-cat-name">Category Name</label>
+              <input id="new-cat-name" type="text" maxlength="60" class="form-control" required placeholder="e.g. Side Hustle, Pet Care" />
+            </div>
+            <div>
+              <label class="form-label" for="new-cat-type">Type</label>
+              <select id="new-cat-type" class="form-control" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+            <div>
+              <button type="submit" id="create-cat-btn" class="btn btn-primary" style="width:100%;">+ Add Category</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Income & Expense Split -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Expense Categories</h2>
+            </div>
+            <div id="expense-categories-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Income Categories</h2>
+            </div>
+            <div id="income-categories-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Rename Custom Category Modal -->
+  <div id="rename-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rename-modal-title">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <h2 id="rename-modal-title">Rename Category</h2>
+        <button type="button" id="close-rename-modal" class="btn btn-secondary btn-sm" aria-label="Close">✕</button>
+      </div>
+      <div id="rename-error" class="alert alert-error hidden" role="alert"></div>
+      <form id="rename-form">
+        <input type="hidden" id="rename-cat-id" />
+        <div class="form-group">
+          <label class="form-label" for="rename-cat-name">Category Name</label>
+          <input id="rename-cat-name" type="text" maxlength="60" class="form-control" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancel-rename-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/categories.js"></script>
+</body>
+</html>

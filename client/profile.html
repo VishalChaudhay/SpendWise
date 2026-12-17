@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Settings | SpendWise</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="brand">
+          <span class="brand-mark">₹</span>
+          <span>SpendWise</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+        <a href="/transactions.html" class="nav-link" data-nav="transactions">Transactions</a>
+        <a href="/budgets.html" class="nav-link" data-nav="budgets">Budgets</a>
+        <a href="/categories.html" class="nav-link" data-nav="categories">Categories</a>
+        <a href="/reports.html" class="nav-link" data-nav="reports">Reports</a>
+        <a href="/profile.html" class="nav-link" data-nav="profile">Profile &amp; Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="btn btn-secondary btn-icon menu-toggle" aria-label="Open menu">☰</button>
+          <h1 class="topbar-title">Profile &amp; Settings</h1>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-tabs" role="tablist">
+          <button type="button" id="tab-profile" class="page-tab active" role="tab" aria-selected="true">Account &amp; Preferences</button>
+          <button type="button" id="tab-admin" class="page-tab hidden" role="tab" aria-selected="false">Admin Oversight</button>
+        </div>
+
+        <!-- Profile Tab -->
+        <section id="panel-profile">
+          <div id="profile-alert" class="alert hidden" role="alert"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Personal Details &amp; Currency</h2>
+              </div>
+              <form id="profile-form">
+                <div class="form-group">
+                  <label class="form-label" for="prof-name">Display Name</label>
+                  <input id="prof-name" type="text" maxlength="100" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-email">Email Address</label>
+                  <input id="prof-email" type="email" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-currency">Preferred Currency</label>
+                  <select id="prof-currency" class="form-control">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="JPY">JPY (¥)</option>
+                    <option value="AUD">AUD (A$)</option>
+                    <option value="CAD">CAD (C$)</option>
+                    <option value="SGD">SGD (S$)</option>
+                  </select>
+                </div>
+                <button type="submit" id="save-profile-btn" class="btn btn-primary">Save Preferences</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Change Password</h2>
+              </div>
+              <form id="password-form">
+                <div class="form-group">
+                  <label class="form-label" for="curr-password">Current Password</label>
+                  <input id="curr-password" type="password" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-password">New Password (8+ chars)</label>
+                  <input id="new-password" type="password" minlength="8" class="form-control" required />
+                </div>
+                <button type="submit" id="save-password-btn" class="btn btn-secondary">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin Oversight Tab (Only visible when user.role === 'admin') -->
+        <section id="panel-admin" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Registered Users Overview</h2>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Currency</th>
+                    <th class="text-right">Txns</th>
+                    <th class="text-right">Total Income</th>
+                    <th class="text-right">Total Expenses</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Manage Global Default Categories</h2>
+            </div>
+            <form id="admin-cat-form" class="form-row" style="align-items:end;margin-bottom:18px;">
+              <div>
+                <label class="form-label" for="admin-cat-name">New Default Category Name</label>
+                <input id="admin-cat-name" type="text" maxlength="60" class="form-control" required placeholder="e.g. Healthcare" />
+              </div>
+              <div>
+                <label class="form-label" for="admin-cat-type">Type</label>
+                <select id="admin-cat-type" class="form-control" required>
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">+ Add Global Category</button>
+              </div>
+            </form>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category Name</th>
+                    <th>Type</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-cats-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

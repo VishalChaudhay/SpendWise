@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budgets | SpendWise</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="brand">
+          <span class="brand-mark">₹</span>
+          <span>SpendWise</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+        <a href="/transactions.html" class="nav-link" data-nav="transactions">Transactions</a>
+        <a href="/budgets.html" class="nav-link" data-nav="budgets">Budgets</a>
+        <a href="/categories.html" class="nav-link" data-nav="categories">Categories</a>
+        <a href="/reports.html" class="nav-link" data-nav="reports">Reports</a>
+        <a href="/profile.html" class="nav-link" data-nav="profile">Profile &amp; Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="btn btn-secondary btn-icon menu-toggle" aria-label="Open menu">☰</button>
+          <h1 class="topbar-title">Monthly Budget Planner</h1>
+        </div>
+        <div class="topbar-actions">
+          <label for="budget-month" style="font-weight:600;font-size:0.9rem;">Month:</label>
+          <input type="month" id="budget-month" class="form-control" style="width:auto;" />
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Category Limits &amp; Actual Spend</h2>
+            <span style="color:var(--text-muted);font-size:0.88rem;">
+              Alerts trigger at 80% (Warning) and 100% (Exceeded)
+            </span>
+          </div>
+          <div id="budgets-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/budgets.js"></script>
+</body>
+</html>

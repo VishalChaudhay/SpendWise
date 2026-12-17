@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Export | SpendWise</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="brand">
+          <span class="brand-mark">₹</span>
+          <span>SpendWise</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-link" data-nav="dashboard">Dashboard</a>
+        <a href="/transactions.html" class="nav-link" data-nav="transactions">Transactions</a>
+        <a href="/budgets.html" class="nav-link" data-nav="budgets">Budgets</a>
+        <a href="/categories.html" class="nav-link" data-nav="categories">Categories</a>
+        <a href="/reports.html" class="nav-link" data-nav="reports">Reports</a>
+        <a href="/profile.html" class="nav-link" data-nav="profile">Profile &amp; Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <strong id="sidebar-user-name">Loading...</strong>
+          <span id="sidebar-user-email"></span>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="btn btn-secondary btn-icon menu-toggle" aria-label="Open menu">☰</button>
+          <h1 class="topbar-title">Financial Reports</h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="download-csv-btn" class="btn btn-secondary">Download CSV</button>
+          <button type="button" id="print-report-btn" class="btn btn-primary">Print / Save PDF</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Filters -->
+        <section class="card no-print">
+          <form id="report-filter-form" class="filter-grid">
+            <div>
+              <label class="form-label" for="rep-start">Start Date</label>
+              <input id="rep-start" type="date" class="form-control" />
+            </div>
+            <div>
+              <label class="form-label" for="rep-end">End Date</label>
+              <input id="rep-end" type="date" class="form-control" />
+            </div>
+            <div>
+              <label class="form-label" for="rep-category">Category</label>
+              <select id="rep-category" class="form-control">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="rep-mode">Payment Mode</label>
+              <select id="rep-mode" class="form-control">
+                <option value="">All Modes</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Net Banking">Net Banking</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn btn-primary" style="flex:1;">Generate</button>
+              <button type="button" id="rep-reset-btn" class="btn btn-secondary">This Month</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Summary KPIs -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Income</div>
+            <div id="rep-income" class="kpi-value kpi-income">₹0.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Expenses</div>
+            <div id="rep-expenses" class="kpi-value kpi-expense">₹0.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Savings</div>
+            <div id="rep-savings" class="kpi-value">₹0.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Transactions</div>
+            <div id="rep-count" class="kpi-value">0</div>
+          </div>
+        </section>
+
+        <!-- Bar Chart -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Income vs. Expense Trend</h2>
+          </div>
+          <div class="chart-container">
+            <canvas id="trend-bar-chart" aria-label="Income versus expense bar chart"></canvas>
+          </div>
+          <p id="trend-empty-msg" class="hidden" style="text-align:center;color:var(--text-muted);margin-top:12px;">
+            No transactions in the selected range.
+          </p>
+        </section>
+
+        <!-- Category Breakdown Table -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Category Breakdown</h2>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th class="text-right">Transactions</th>
+                  <th class="text-right">Total Amount</th>
+                  <th class="text-right">Share (%)</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/reports.js"></script>
+</body>
+</html>
